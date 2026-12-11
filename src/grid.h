@@ -4,7 +4,7 @@
 #define GRID_SIZE 20
 
 #define DEAD  0
-#define ALIVE 1
+#define ALIVE 2
 
 typedef struct Cell {
     int status; /* DEAD ou ALIVE */

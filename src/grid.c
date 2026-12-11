@@ -68,4 +68,6 @@ void freeGrid(Cell **grid)
         free(grid[i]);
     }
     free(grid);
+    printf("..");
 }
+
