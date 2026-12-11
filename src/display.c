@@ -22,6 +22,8 @@ void printMenu(void)
 {
     printf("\n");
     printf("1 - Génération suivante\n");
+    printf("3 - Sauvegarder la grille\n");
+    printf("4 - Charger une grille\n");
     printf("0 - Quitter\n");
 }
 
@@ -44,4 +46,23 @@ int askInt(const char *question)
         }
         printf("Saisie invalide, veuillez entrer un nombre.\n");
     }
+}
+
+int askString(const char *question, char *buffer, size_t size)
+{
+    printf("%s", question);
+    if (fgets(buffer, (int) size, stdin) == NULL) {
+        return -1;
+    }
+
+    size_t len = strcspn(buffer, "\n");
+    if (buffer[len] == '\n') {
+        buffer[len] = '\0';
+    } else {
+        /* Ligne trop longue : on vide le reste pour ne pas polluer la saisie suivante */
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF) {
+        }
+    }
+    return 0;
 }
