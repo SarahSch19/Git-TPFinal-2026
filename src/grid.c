@@ -1,5 +1,5 @@
 /*
- * Game of Life — gestion mémoire de la grille
+- Game of Life — gestion mémoire de la grille
  */
 
 #include <stdlib.h>
@@ -68,4 +68,43 @@ void freeGrid(Cell **grid)
         free(grid[i]);
     }
     free(grid);
+}
+
+int countAliveCells(Cell **grid)
+{
+    if (grid == NULL) {
+        return 0;
+    }
+
+    int count = 0;
+    for (int i = 0; i < GRID_SIZE; i++) {
+        if (grid[i] == NULL) {
+            continue;
+        }
+        for (int j = 0; j < GRID_SIZE; j++) {
+            if (grid[i][j].status == ALIVE) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+int gridsAreEqual(Cell **a, Cell **b)
+{
+    if (a == NULL || b == NULL) {
+        return 0;
+    }
+
+    for (int i = 0; i < GRID_SIZE; i++) {
+        if (a[i] == NULL || b[i] == NULL) {
+            return 0;
+        }
+        for (int j = 0; j < GRID_SIZE; j++) {
+            if (a[i][j].status != b[i][j].status) {
+                return 0;
+            }
+        }
+    }
+    return 1;
 }

@@ -1,5 +1,5 @@
 /*
- * Game of Life — programme principal
+- Game of Life — programme principal
  */
 
 #include <stdio.h>
@@ -41,6 +41,49 @@ int main(void)
                 generation++;
                 printGrid(grid, generation);
                 break;
+            case 2: {
+                int n = 0;
+                do {
+                    n = askInt("Nombre de générations (1 à 1000) : ");
+                    if (n < 1 || n > 1000) {
+                        printf("Veuillez entrer un nombre compris entre 1 et 1000.\n");
+                    }
+                } while (n < 1 || n > 1000);
+
+                for (int step = 0; step < n; step++) {
+                    Cell **previous = copyGrid(grid);
+                    if (previous == NULL) {
+                        fprintf(stderr, "Erreur : mémoire insuffisante.\n");
+                        option = 0;
+                        break;
+                    }
+
+                    if (nextGeneration(grid) != 0) {
+                        fprintf(stderr, "Erreur : mémoire insuffisante.\n");
+                        freeGrid(previous);
+                        option = 0;
+                        break;
+                    }
+
+                    generation++;
+                    printGrid(grid, generation);
+
+                    if (countAliveCells(grid) == 0) {
+                        printf("Population éteinte à la génération %d.\n", generation);
+                        freeGrid(previous);
+                        break;
+                    }
+
+                    if (gridsAreEqual(previous, grid)) {
+                        printf("Population stable depuis la génération %d.\n", generation);
+                        freeGrid(previous);
+                        break;
+                    }
+
+                    freeGrid(previous);
+                }
+                break;
+            }
             default:
                 printf("Option inconnue.\n");
                 break;

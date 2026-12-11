@@ -1,5 +1,5 @@
 /*
- * Tests des règles du jeu — lancés avec `make test` (et par la CI GitHub).
+- Tests des règles du jeu — lancés avec `make test` (et par la CI GitHub).
  */
 
 #include <stdio.h>
@@ -68,11 +68,35 @@ static void testBlinker(void)
     freeGrid(grid);
 }
 
+static void testGridHelpers(void)
+{
+    printf("countAliveCells et gridsAreEqual\n");
+    Cell **empty1 = createEmptyGrid();
+    Cell **empty2 = createEmptyGrid();
+    Cell **blinker = createBlinker();
+    Cell **blinkerCopy = copyGrid(blinker);
+
+    CHECK(countAliveCells(empty1) == 0, "une grille vide a 0 cellule vivante");
+    CHECK(countAliveCells(blinker) == 3, "un clignotant a 3 cellules vivantes");
+    CHECK(gridsAreEqual(empty1, empty2) == 1, "deux grilles vides sont identiques");
+    CHECK(gridsAreEqual(blinker, blinkerCopy) == 1, "une grille et sa copie sont identiques");
+    CHECK(gridsAreEqual(empty1, blinker) == 0, "une grille vide et un clignotant sont différents");
+
+    blinkerCopy[5][4].status = DEAD;
+    CHECK(gridsAreEqual(blinker, blinkerCopy) == 0, "deux grilles avec une cellule différente ne sont pas égales");
+
+    freeGrid(empty1);
+    freeGrid(empty2);
+    freeGrid(blinker);
+    freeGrid(blinkerCopy);
+}
+
 int main(void)
 {
     testNextState();
     testCountNeighbours();
     testBlinker();
+    testGridHelpers();
 
     if (failures > 0) {
         printf("\n%d test(s) en échec\n", failures);
