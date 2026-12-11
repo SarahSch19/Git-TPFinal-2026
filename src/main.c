@@ -8,6 +8,8 @@
 #include "grid.h"
 #include "rules.h"
 #include "display.h"
+#include <string.h>
+#include "file.h"
 
 int main(void)
 {
@@ -44,6 +46,37 @@ int main(void)
             default:
                 printf("Option inconnue.\n");
                 break;
+            case 3: {
+                char name[128];
+                printf("Nom de la sauvegarde (sans extension) : ");
+                if (fgets(name, sizeof(name), stdin) != NULL) {
+                    name[strcspn(name, "\r\n")] = '\0';
+                    if (saveGrid(grid, name)) {
+                        printf("Grille sauvegardée dans saves/%s.txt.\n", name);
+                    } else {
+                        printf("Erreur : impossible de sauvegarder la grille.\n");
+                    }
+                }
+                break;
+            }
+            case 4: {
+                char path[256];
+                printf("Chemin du fichier à charger : ");
+                if (fgets(path, sizeof(path), stdin) != NULL) {
+                    path[strcspn(path, "\r\n")] = '\0';
+                    Cell **loaded = loadGrid(path);
+                    if (loaded != NULL) {
+                        freeGrid(grid);
+                        grid = loaded;
+                        generation = 0;
+                        printf("Grille chargée avec succès.\n");
+                        printGrid(grid, generation);
+                    } else {
+                        printf("Erreur : fichier introuvable ou format invalide.\n");
+                    }
+                }
+                break;
+            }
         }
     }
 
