@@ -45,3 +45,20 @@ int askInt(const char *question)
         printf("Saisie invalide, veuillez entrer un nombre.\n");
     }
 }
+void askString(const char *question, char *buffer, size_t size)
+{
+ printf("%s", question);
+ if (fgets(buffer, (int) size, stdin) == NULL) {
+ buffer[0] = '\0'; /* fin de l'entrée : chaîne vide */
+ return;
+ }
+ size_t len = strcspn(buffer, "\n");
+ if (buffer[len] == '\n') {
+ buffer[len] = '\0';
+ } else {
+ /* Ligne trop longue : on vide le reste pour ne pas polluer la saisie suivante */
+ int c;
+ while ((c = getchar()) != '\n' && c != EOF) {
+ }
+ }
+}
