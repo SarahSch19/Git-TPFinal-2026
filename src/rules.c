@@ -15,13 +15,17 @@ int countNeighboursAlive(Cell **grid, int row, int col)
     int count = 0;
 
     /*
-     * On parcourt le carré 3x3 centré sur la cellule :
+     * On parcourt le carré 3x3 centré sur la cellule,
+     * en excluant la cellule elle-même :
      *   (-1,-1) (-1,0) (-1,+1)
      *   ( 0,-1)   X    ( 0,+1)
      *   (+1,-1) (+1,0) (+1,+1)
      */
     for (int i = row - 1; i <= row + 1; i++) {
         for (int j = col - 1; j <= col + 1; j++) {
+            if (i == row && j == col) {
+                continue;
+            }
             if (i >= 0 && j >= 0 && i < GRID_SIZE && j < GRID_SIZE) {
                 if (grid[i][j].status == ALIVE) {
                     count++;
