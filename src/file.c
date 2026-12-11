@@ -18,19 +18,6 @@ int askString(const char *question, char *buffer, int size)
 
 int saveGrid(Cell **grid, const char *name)
 {
-    (void)grid;
-    (void)name;
-    return -1;
-}
-
-Cell **loadGrid(const char *path)
-{
-    (void)path;
-    return NULL;
-}
-
-int saveGrid(Cell **grid, const char *name)
-{
     if (grid == NULL || name == NULL || name[0] == '\0') {
         return -1;
     }
@@ -57,3 +44,58 @@ int saveGrid(Cell **grid, const char *name)
     return 0;
 }
 
+Cell **loadGrid(const char *path)
+{
+    if (path == NULL || path[0] == '\0') {
+        return NULL;
+    }
+
+    FILE *f = fopen(path, "r");
+    if (f == NULL) {
+        return NULL;
+    }
+
+    Cell **newGrid = createEmptyGrid();
+    if (newGrid == NULL) {
+        fclose(f);
+        return NULL;
+    }
+
+    char line[GRID_SIZE + 8];
+    for (int i = 0; i < GRID_SIZE; i++) {
+        if (fgets(line, sizeof(line), f) == NULL) {
+            freeGrid(newGrid);
+            fclose(f);
+            return NULL;
+        }
+        line[strcspn(line, "\r\n")] = '\0';
+        if ((int)strlen(line) != GRID_SIZE) {
+            freeGrid(newGrid);
+            fclose(f);
+            return NULL;
+        }
+        for (int j = 0; j < GRID_SIZE; j++) {
+            if (line[j] == 'X') {
+                newGrid[i][j].status = ALIVE;
+            } else if (line[j] == '.') {
+                newGrid[i][j].status = DEAD;
+            } else {
+                freeGrid(newGrid);
+                fclose(f);
+                return NULL;
+            }
+        }
+    }
+
+    while (fgets(line, sizeof(line), f) != NULL) {
+        line[strcspn(line, "\r\n")] = '\0';
+        if (line[0] != '\0') {
+            freeGrid(newGrid);
+            fclose(f);
+            return NULL;
+        }
+    }
+
+    fclose(f);
+    return newGrid;
+}
