@@ -56,6 +56,26 @@ int main(void)
                 }
                 break;
             }
+            case 4: {
+                char path[256];
+                if (askString("Chemin du fichier : ", path, sizeof(path)) != 0) {
+                    option = 0;
+                    break;
+                }
+                const char *error = NULL;
+                Cell **loaded = loadGrid(path, &error);
+                if (loaded == NULL) {
+                    printf("Erreur : impossible de charger %s (%s). "
+                           "La grille courante est conservée.\n", path, error);
+                    break;
+                }
+                freeGrid(grid);
+                grid = loaded;
+                generation = 0;
+                printf("Grille chargée depuis %s\n", path);
+                printGrid(grid, generation);
+                break;
+            }
             default:
                 printf("Option inconnue.\n");
                 break;
