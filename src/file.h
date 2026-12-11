@@ -14,4 +14,12 @@
  */
 int saveGrid(Cell **grid, const char *name);
 
+/*
+ * Charge une grille depuis le fichier path (même format que saveGrid).
+ * Retourne une nouvelle grille allouée (à libérer avec freeGrid), ou NULL en
+ * cas d'erreur : dans ce cas, si error n'est pas NULL, *error pointe vers un
+ * message décrivant le problème.
+ */
+Cell **loadGrid(const char *path, const char **error);
+
 #endif
