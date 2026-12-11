@@ -1,11 +1,12 @@
 /*
- * Game of Life — affichage et saisies
+- Game of Life — affichage et saisies
  */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "display.h"
+#include "grid.h"
 
 void printGrid(Cell **grid, int generation)
 {
@@ -16,12 +17,14 @@ void printGrid(Cell **grid, int generation)
         }
         printf("\n");
     }
+    printf("Population : %d cellules.\n", countAliveCells(grid));
 }
 
 void printMenu(void)
 {
     printf("\n");
     printf("1 - Génération suivante\n");
+    printf("2 - Avancer de N générations\n");
     printf("0 - Quitter\n");
 }
 
