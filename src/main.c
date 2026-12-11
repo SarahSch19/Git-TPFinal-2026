@@ -37,6 +37,41 @@ int main(void)
                     fprintf(stderr, "Erreur : mémoire insuffisante.\n");
                     option = 0;
                     break;
+
+                case 2: {
+    int n;
+
+    do {
+        n = askInt("Nombre de générations (1 à 1000) : ");
+
+        if (feof(stdin) || ferror(stdin)) {
+            option = 0;
+            break;
+        }
+
+        if (n < 1 || n > 1000) {
+            printf("Nombre invalide.\n");
+        }
+
+    } while (n < 1 || n > 1000);
+
+    if (option == 0) {
+        break;
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (nextGeneration(grid) != 0) {
+            fprintf(stderr, "Erreur : mémoire insuffisante.\n");
+            option = 0;
+            break;
+        }
+
+        generation++;
+        printGrid(grid, generation);
+    }
+
+    break;
+}    
                 }
                 generation++;
                 printGrid(grid, generation);

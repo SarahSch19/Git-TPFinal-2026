@@ -10,21 +10,23 @@
 void printGrid(Cell **grid, int generation)
 {
     printf("\n=== Génération %d ===\n", generation);
+
     for (int i = 0; i < GRID_SIZE; i++) {
         for (int j = 0; j < GRID_SIZE; j++) {
             printf("%c ", grid[i][j].status == ALIVE ? SYMBOL_ALIVE : SYMBOL_DEAD);
         }
         printf("\n");
     }
-}
 
+    printf("Population : %d cellules.\n", countAliveCells(grid));
+}
 void printMenu(void)
 {
     printf("\n");
     printf("1 - Génération suivante\n");
+    printf("2 - Avancer de N générations\n");
     printf("0 - Quitter\n");
 }
-
 int askInt(const char *question)
 {
     char buffer[64];
